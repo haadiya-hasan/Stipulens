@@ -5,7 +5,7 @@ def search(query):
     key=os.getenv('TAVILY_API_KEY')
     if not key: return [], 'Web search is not configured.'
     try:
-        r=requests.post('https://api.tavily.com/search',json={'api_key':key,'query':query,'max_results':5,'search_depth':'basic'},timeout=20); r.raise_for_status()
+        r=requests.post('https://api.tavily.com/search',json={'api_key':key,'query':query[:400],'max_results':5,'search_depth':'basic'},timeout=20); r.raise_for_status()
         sources=[]
         for item in r.json().get('results',[]):
             url=item.get('url','')
